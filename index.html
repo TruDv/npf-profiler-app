@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NPF Confirmed Profiling System</title>
+    <!-- Load Tailwind CSS via CDN for instant styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font import for aesthetics */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Define the spin animation for the loading indicator */
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin {
+            animation: spin 1s linear infinite;
+        }
+        /* Style for the modal overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+        }
+        .modal-content {
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <div id="app" class="min-h-screen font-[Inter] p-4 sm:p-8">
+        <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+            <!-- Header -->
+            <header class="p-6 bg-indigo-700 text-white shadow-lg">
+                <h1 class="text-2xl sm:text-3xl font-extrabold flex items-center">
+                    <!-- Briefcase Icon -->
+                    <svg class="w-7 h-7 mr-3" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                    NPF Confirmed Profiling System
+                </h1>
+                <p class="text-indigo-200 mt-1 text-sm">Decision Tree ML Model Interface for Offender Trait Prediction</p>
+            </header>
+
+            <!-- Main Content Grid -->
+            <main class="p-6 sm:p-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Column 1: Input Form -->
+                    <div class="lg:order-1 order-2">
+                        <form id="predictionForm" class="space-y-6">
+                            <h3 class="text-xl font-semibold text-gray-800 border-b pb-3 mb-4 flex items-center">
+                                <!-- Briefcase Icon -->
+                                <svg class="w-5 h-5 mr-2 text-indigo-600" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                                Case Incident Details
+                            </h3>
+
+                            <div class="flex flex-col sm:flex-row sm:space-x-4 space-y-4 sm:space-y-0">
+                                <!-- Location Category -->
+                                <div class="flex-1">
+                                    <label for="location" class="block text-sm font-medium text-gray-700 mb-1">
+                                        <!-- MapPin Icon -->
+                                        <svg class="inline w-4 h-4 mr-1 text-gray-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        Location Category
+                                    </label>
+                                    <select
+                                        id="location"
+                                        name="location"
+                                        class="w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 transition duration-150 ease-in-out p-3"
+                                        required
+                                    >
+                                        <!-- Options added by JS -->
+                                    </select>
+                                </div>
+
+                                <!-- Time of Day -->
+                                <div class="flex-1">
+                                    <label for="time" class="block text-sm font-medium text-gray-700 mb-1">
+                                        <!-- Clock Icon -->
+                                        <svg class="inline w-4 h-4 mr-1 text-gray-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        Time of Day
+                                    </label>
+                                    <select
+                                        id="time"
+                                        name="time"
+                                        class="w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 transition duration-150 ease-in-out p-3"
+                                        required
+                                    >
+                                        <!-- Options added by JS -->
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row sm:space-x-4 space-y-4 sm:space-y-0">
+                                <!-- M.O. -->
+                                <div class="flex-1">
+                                    <label for="mo" class="block text-sm font-medium text-gray-700 mb-1">
+                                        <!-- Zap Icon -->
+                                        <svg class="inline w-4 h-4 mr-1 text-gray-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                        Modus Operandi (M.O.)
+                                    </label>
+                                    <select
+                                        id="mo"
+                                        name="mo"
+                                        class="w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 transition duration-150 ease-in-out p-3"
+                                        required
+                                    >
+                                        <!-- Options added by JS -->
+                                    </select>
+                                </div>
+
+                                <!-- Victim Age -->
+                                <div class="flex-1">
+                                    <label for="victimAge" class="block text-sm font-medium text-gray-700 mb-1">
+                                        <!-- User Icon -->
+                                        <svg class="inline w-4 h-4 mr-1 text-gray-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                        Victim Age
+                                    </label>
+                                    <input
+                                        id="victimAge"
+                                        name="victimAge"
+                                        type="number"
+                                        value="35"
+                                        min="1"
+                                        max="100"
+                                        placeholder="e.g., 40"
+                                        class="w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 transition duration-150 ease-in-out p-3"
+                                        required
+                                    />
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="pt-4">
+                                <button
+                                    type="submit"
+                                    id="submitButton"
+                                    class="w-full py-3 px-6 border border-transparent rounded-lg text-lg font-medium shadow-lg transition duration-300 ease-in-out transform hover:scale-[1.01] bg-indigo-600 text-white hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500 focus:ring-opacity-50"
+                                >
+                                    Generate Offender Profile
+                                </button>
+                            </div>
+
+                            <div id="messageContainer" class="hidden mt-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg text-sm">
+                                <!-- Error messages here -->
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Column 2: Result Display Container -->
+                    <div id="resultContainer" class="lg:order-2 order-1 min-h-[300px] flex items-center justify-center">
+                        <!-- Initial Awaiting State -->
+                        <div id="awaitingState" class="text-center p-8 border-4 border-dashed border-gray-200 rounded-xl w-full h-full flex flex-col items-center justify-center text-gray-500">
+                            <!-- Zap Icon -->
+                            <svg class="w-10 h-10 mb-3 text-gray-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <p class="font-semibold">Awaiting Case Analysis</p>
+                            <p class="text-sm">Enter incident details and click 'Generate' to predict the offender's age profile.</p>
+                        </div>
+
+                        <!-- Result Card will be inserted here -->
+                        <div id="predictionResultCard" class="hidden w-full"></div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Footer -->
+            <footer class="p-4 text-center bg-gray-100 text-gray-500 text-xs border-t">
+                &copy; 2025 NPF Predictive Analytics Unit | MSc Project Implementation
+            </footer>
+        </div>
+    </div>
+
+    <!-- Recommendation Modal Structure -->
+    <div id="recommendationModal" class="modal-overlay hidden">
+        <div class="modal-content bg-white rounded-xl shadow-2xl w-11/12 max-w-lg p-6 relative">
+            
+            <button id="closeModal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <div id="modalHeader" class="text-center pb-4 border-b">
+                <!-- Icon and Title will be inserted here -->
+            </div>
+
+            <div id="modalBody" class="py-4 space-y-4">
+                <p class="text-sm text-gray-600">This profile analysis is provided to assist in <b>resource allocation and suspect prioritization</b>. Below are targeted strategies based on the predicted age group:</p>
+                <div id="predictionSummary" class="p-3 bg-indigo-50 border-l-4 border-indigo-500 text-sm font-medium">
+                    <!-- Dynamic summary will be inserted here -->
+                </div>
+                <h4 class="text-lg font-bold text-gray-800 flex items-center">
+                    <svg class="w-5 h-5 mr-2 text-indigo-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Operational Recommendations
+                </h4>
+                <ul id="recommendationList" class="list-disc ml-5 text-gray-700 space-y-2 text-sm">
+                    <!-- Dynamic recommendations will be inserted here -->
+                </ul>
+            </div>
+            
+            <div class="pt-4 border-t text-xs text-center text-gray-500 italic">
+                This is a predictive tool; all leads must be verified by field intelligence.
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const locationOptions = ['Urban', 'Rural', 'Semi-Urban'];
+        const timeOptions = ['Morning', 'Afternoon', 'Evening', 'Night'];
+        const moOptions = ['Use of Weapon', 'Assault', 'Theft/Robbery', 'Vandalism'];
+
+        const form = document.getElementById('predictionForm');
+        const locationSelect = document.getElementById('location');
+        const timeSelect = document.getElementById('time');
+        const moSelect = document.getElementById('mo');
+        const victimAgeInput = document.getElementById('victimAge');
+        const submitButton = document.getElementById('submitButton');
+        const messageContainer = document.getElementById('messageContainer');
+        const awaitingState = document.getElementById('awaitingState');
+        const predictionResultCard = document.getElementById('predictionResultCard');
+        
+        // Modal elements
+        const recommendationModal = document.getElementById('recommendationModal');
+        const closeModalButton = document.getElementById('closeModal');
+        const modalHeader = document.getElementById('modalHeader');
+        const recommendationList = document.getElementById('recommendationList');
+        const predictionSummary = document.getElementById('predictionSummary');
+
+
+        // --- Utility to populate dropdowns ---
+        const populateSelect = (selectElement, options, defaultValue) => {
+            options.forEach(opt => {
+                const option = document.createElement('option');
+                option.value = opt;
+                option.textContent = opt;
+                if (opt === defaultValue) {
+                    option.selected = true;
+                }
+                selectElement.appendChild(option);
+            });
+        };
+
+        // Initialize form controls
+        populateSelect(locationSelect, locationOptions, 'Urban');
+        populateSelect(timeSelect, timeOptions, 'Night');
+        populateSelect(moSelect, moOptions, 'Use of Weapon');
+        
+        // --- Modal Logic ---
+
+        const showModal = (prediction, inputData) => {
+            const { title, icon, recommendations } = getAdvice(prediction, inputData);
+
+            modalHeader.innerHTML = `
+                <div class="text-4xl mb-2 text-indigo-600">${icon}</div>
+                <h3 class="text-2xl font-extrabold text-gray-900">${title}</h3>
+                <p class="text-md text-gray-500">Predicted Offender: <b class="font-bold text-indigo-700">${prediction}</b></p>
+            `;
+            
+            predictionSummary.innerHTML = `
+                <b>Case Details:</b> Location: ${inputData.location}, M.O.: ${inputData.mo}, Victim Age: ${inputData.victimAge}.
+            `;
+
+            recommendationList.innerHTML = recommendations.map(r => `<li>${r}</li>`).join('');
+            
+            recommendationModal.classList.remove('hidden');
+        };
+
+        const hideModal = () => {
+            recommendationModal.classList.add('hidden');
+        };
+
+        closeModalButton.addEventListener('click', hideModal);
+        recommendationModal.addEventListener('click', (e) => {
+            // Close modal if user clicks outside the content box
+            if (e.target.id === 'recommendationModal') {
+                hideModal();
+            }
+        });
+
+        const getAdvice = (prediction, inputData) => {
+            let advice = {
+                title: 'Tactical Review Required',
+                icon: '⚠️',
+                recommendations: [
+                    'The model indicates an unusual combination of factors. Review case files for historical outliers.',
+                    'Consider running the profile against different age ranges manually for comparison.'
+                ]
+            };
+            
+            // Simple deterministic advice based on the predicted age group
+            switch (prediction) {
+                case '18-25':
+                    advice.title = 'Targeted Intervention Strategy (High Mobility)';
+                    advice.icon = '🏃';
+                    advice.recommendations = [
+                        'Prioritize surveillance of community gathering points (youth centers, recreational areas).',
+                        'Utilize social media and digital platforms for monitoring and intelligence gathering.',
+                        'Focus on rapid, high-visibility patrols in the area during the predicted time of day.'
+                    ];
+                    break;
+                case '26-40':
+                    advice.title = 'Professional Offender Analysis (Established Profile)';
+                    advice.icon = '👤';
+                    advice.recommendations = [
+                        'Review database for known offenders with similar Modus Operandi (M.O.) and financial motives.',
+                        'Allocate resources to digital forensics, checking financial records or online marketplace activity.',
+                        'Establish mid-to-long-term, low-profile surveillance on known associates in the Urban/Semi-Urban areas.'
+                    ];
+                    break;
+                case '40+':
+                    advice.title = 'Historical Linkage and Cold Case Review';
+                    advice.icon = '👴';
+                    advice.recommendations = [
+                        'Cross-reference incident details against cold case files spanning the last two decades for historical patterns.',
+                        'Investigate offenders recently released from prison in the last 12-24 months.',
+                        'Focus on traditional intelligence gathering methods and physical evidence review (fingerprints, DNA).'
+                    ];
+                    break;
+            }
+
+            return advice;
+        };
+
+
+        /**
+         * Simulates the API call to the local Flask server.
+         * IMPORTANT: The logic is now deterministic (not random) for consistent results.
+         */
+        const fetchPrediction = (inputData) => {
+            return new Promise(resolve => {
+                // Simulate network latency (400ms to 800ms)
+                const delay = Math.floor(Math.random() * 400) + 400; 
+                
+                setTimeout(() => {
+                    let prediction = '26-40';
+                    let confidence = 0.885; // Fixed base confidence
+
+                    // Deterministic simulation logic based on inputs
+                    if (inputData.location === 'Rural' && inputData.mo === 'Vandalism') {
+                        prediction = '18-25';
+                        confidence = 0.80; 
+                    } else if (inputData.mo === 'Use of Weapon' && inputData.victimAge >= 50) {
+                        prediction = '40+';
+                        confidence = 0.94; 
+                    } else if (inputData.time === 'Night' && inputData.mo === 'Theft/Robbery' && inputData.location === 'Urban') {
+                        prediction = '18-25';
+                        confidence = 0.91;
+                    } else if (inputData.victimAge <= 18) {
+                        prediction = '18-25';
+                        confidence = 0.82;
+                    }
+
+                    // Resolve the promise with the simulated result
+                    resolve({
+                        prediction: prediction,
+                        confidence: confidence.toFixed(4) // Keep fixed precision
+                    });
+
+                }, delay);
+            });
+        };
+
+        // --- Rendering the Result Card ---
+        const renderResultCard = (predictionData, inputData) => {
+            // Helper to format victim age for display
+            const formatVictimAge = (age) => {
+                if (age > 60) return '60+ (Elderly)';
+                if (age < 18) return `${age} (Child/Teen)`;
+                return age.toString();
+            };
+            
+            const formattedInputAge = formatVictimAge(inputData.victimAge);
+            
+            const prediction = predictionData.prediction || 'N/A';
+            const rawConfidence = parseFloat(predictionData.confidence) || 0;
+            const formattedConfidence = (rawConfidence * 100).toFixed(2); 
+
+            return `
+                <div class="bg-white border-2 border-indigo-600 rounded-xl shadow-2xl p-6 space-y-5 w-full">
+                    <div class="text-center">
+                        <h3 class="text-3xl font-extrabold text-indigo-700">PROFILE CONFIRMED</h3>
+                        <p class="text-lg text-gray-500">Based on Predictive Analytics</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 border-t pt-4">
+                        <!-- Prediction -->
+                        <div class="flex flex-col items-center justify-center p-4 bg-indigo-50 rounded-lg">
+                            <p class="text-sm font-medium text-indigo-600 uppercase">Predicted Age Bracket</p>
+                            <p class="text-4xl font-black text-indigo-900 mt-1">${prediction}</p>
+                        </div>
+
+                        <!-- Confidence -->
+                        <div class="flex flex-col items-center justify-center p-4 bg-green-50 rounded-lg">
+                            <p class="text-sm font-medium text-green-600 uppercase">Model Confidence</p>
+                            <p class="text-4xl font-black text-green-900 mt-1">${formattedConfidence}%</p>
+                        </div>
+                    </div>
+
+                    <!-- Input Summary (now uses guaranteed inputData) -->
+                    <div class="pt-4 border-t">
+                        <h4 class="text-lg font-semibold text-gray-800 mb-3">Case Summary (Input)</h4>
+                        <div class="grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-gray-600">
+                            <p><span class="font-medium text-gray-800">Location:</span> ${inputData.location}</p>
+                            <p><span class="font-medium text-gray-800">Time:</span> ${inputData.time}</p>
+                            <p><span class="font-medium text-gray-800">M.O.:</span> ${inputData.mo}</p>
+                            <p><span class="font-medium text-gray-800">Victim Age:</span> ${formattedInputAge}</p>
+                        </div>
+                    </div>
+                    
+                    <!-- New Button to View Modal -->
+                    <button 
+                        id="viewDetailsButton" 
+                        class="mt-5 w-full py-3 px-6 rounded-lg text-md font-semibold shadow-md transition duration-200 ease-in-out bg-indigo-500 text-white hover:bg-indigo-600 focus:outline-none focus:ring-4 focus:ring-indigo-300">
+                        View Operational Recommendations
+                    </button>
+
+                    <div class="pt-4 border-t text-sm text-gray-500 italic text-center">
+                        Click 'Generate' again to analyze a new case.
+                    </div>
+                </div>
+            `;
+        };
+
+        // --- Form Submission Handler ---
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Clear previous states
+            messageContainer.textContent = '';
+            messageContainer.classList.add('hidden');
+            predictionResultCard.innerHTML = '';
+            predictionResultCard.classList.add('hidden');
+            awaitingState.classList.add('hidden'); 
+            hideModal(); // Ensure modal is hidden initially
+
+            const victimAge = parseInt(victimAgeInput.value, 10);
+            const inputData = {
+                location: locationSelect.value,
+                time: timeSelect.value,
+                mo: moSelect.value,
+                victimAge: victimAge,
+            };
+
+            // Basic validation
+            if (victimAge < 1 || victimAge > 100 || isNaN(victimAge)) {
+                messageContainer.textContent = 'Victim Age must be a valid number between 1 and 100.';
+                messageContainer.classList.remove('hidden');
+                awaitingState.classList.remove('hidden'); // Show awaiting state again
+                return;
+            }
+
+            // Set loading state on button
+            submitButton.disabled = true;
+            submitButton.classList.remove('bg-indigo-600', 'hover:bg-indigo-700', 'focus:ring-indigo-500', 'transform', 'hover:scale-[1.01]');
+            submitButton.classList.add('bg-gray-400', 'cursor-not-allowed');
+            submitButton.innerHTML = `
+                <span class="flex items-center justify-center">
+                    <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Analyzing Case...
+                </span>
+            `;
+
+            try {
+                // Call the simulated prediction function
+                const result = await fetchPrediction(inputData);
+                
+                // Render result card
+                predictionResultCard.innerHTML = renderResultCard(result, inputData);
+                predictionResultCard.classList.remove('hidden');
+                
+                // --- NEW: Attach Listener to the new button only after the card is in the DOM ---
+                const viewDetailsButton = document.getElementById('viewDetailsButton');
+                if (viewDetailsButton) {
+                    viewDetailsButton.addEventListener('click', () => {
+                        showModal(result.prediction, inputData);
+                    });
+                }
+                // --- END NEW ---
+
+            } catch (error) {
+                let userMessage = 'Prediction process failed internally. Check console for details.';
+
+                messageContainer.textContent = userMessage;
+                messageContainer.classList.remove('hidden');
+                awaitingState.classList.remove('hidden');
+                console.error("Prediction Simulation Error:", error);
+            } finally {
+                // Restore button state
+                submitButton.disabled = false;
+                submitButton.classList.remove('bg-gray-400', 'cursor-not-allowed');
+                submitButton.classList.add('bg-indigo-600', 'hover:bg-indigo-700', 'focus:ring-indigo-500', 'transform', 'hover:scale-[1.01]');
+                submitButton.textContent = 'Generate Offender Profile';
+            }
+        });
+    </script>
+</body>
+</html>
